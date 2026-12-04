@@ -105,4 +105,4 @@ docs/STARTER.md        基础模板的运行说明
 
 ## 来源与许可
 
-项目基于 Vinext / Sites starter，随附第三方许可保留在 `vendor/` 和 `scripts/vite/`。基础模板文档保存在 `docs/STARTER.md`。此发布版未额外声明整个项目的开源许可证；公开查看源码不自动授予第三方重新许可权。
+本项目自有代码采用 [MIT](LICENSE)。项目基于 Vinext / Sites starter，`vendor/` 与 `scripts/vite/` 下的第三方代码遵循其自带许可，基础模板文档保存在 `docs/STARTER.md`。公开源码不包含任何真实学习数据。
