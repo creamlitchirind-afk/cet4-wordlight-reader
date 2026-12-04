@@ -1,6 +1,27 @@
 # 四级点词阅读器 · Wordlight Reader
 
-一个面向碎片时间的英语阅读练习网站：导入文章和题目，点击影响理解的单词即可高亮；直接选择答案或标记“暂时不会”，再由连接的 AI 读取生词、原句和答题记录，继续讲解。
+把一篇英语文章变成可点击的阅读练习：**点不会的词 → 标记记忆状态 → 做题 → 让 AI 接着讲**。数据存在 Cloudflare D1，刷新不丢。
+
+它不是题库，不自带真题，也不内置大模型；它是一张"阅读工作台"，把生词、排除理由、答案和上下文留给 AI 去讲解。
+
+## 三步跑起来
+
+需要 Node.js 22.13 或更高版本：
+
+```sh
+npm ci
+npm run build
+npm run db:local
+npm run dev
+```
+
+打开 `http://127.0.0.1:5173`。首次必须先 `build` 生成 Wrangler 配置，`db:local` 把迁移应用到本地 D1；之后通常只需 `npm run dev`。本地数据库在 `.wrangler/`（已被 Git 忽略），克隆不会拿到任何学习记录。改表结构后运行 `npm run db:generate`，再构建并应用新增迁移；提交前可跑 `npm run lint`。
+
+## 边界（先看这段）
+
+- 单用户、受访问控制的**私密站点**：七张表共用固定 `site-owner`，API 没有独立登录校验，**不要无保护地公开部署**。
+- 仓库只有原创示例，不含真题库和个人学习记录；`.wrangler/` 已被 Git 忽略。
+- 模型讲解、评分、复习短文由外部 AI 完成，页面暂不自动批改。
 
 ## 主要功能
 
@@ -21,26 +42,6 @@
 ## 技术组成
 
 React 19 / TypeScript / Vinext（Vite 上的 Next.js App Router 兼容实现）/ Tailwind CSS 4 / Cloudflare Workers 与 D1 / Drizzle ORM。
-
-## 本地运行
-
-需要 Node.js 22.13 或更高版本、npm 和 Git。Windows、macOS、Linux 均可。
-
-```sh
-npm ci
-npm run build
-npm run db:local
-npm run dev
-```
-
-打开终端显示的本地地址，默认 `http://127.0.0.1:5173`。首次运行先构建，是为了生成 Wrangler 配置；`db:local` 将项目 SQL 迁移应用到本地 D1。后续通常只需 `npm run dev`。
-
-```sh
-npm run lint
-npm run build
-```
-
-本地数据库位于被 Git 忽略的 `.wrangler/`。克隆仓库不会取得任何真实学习记录。修改表结构后运行 `npm run db:generate`，再构建并应用新增迁移。
 
 ## 导入格式
 
